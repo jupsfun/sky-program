@@ -1,0 +1,75 @@
+{
+  "name": "sky-program",
+  "version": "0.1.0",
+  "description": "The high-altitude TypeScript SDK for the Jups launchpad — Jupiter-routed swaps, Meteora DBC & DAMM v2 pool reads, mcap & migration telemetry.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./pool": {
+      "types": "./dist/pool.d.ts",
+      "import": "./dist/pool.js"
+    },
+    "./swap": {
+      "types": "./dist/swap.d.ts",
+      "import": "./dist/swap.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "solana",
+    "jupiter",
+    "meteora",
+    "dbc",
+    "damm-v2",
+    "launchpad",
+    "jups",
+    "sdk",
+    "typescript"
+  ],
+  "author": "jupsfun",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jupsfun/sky-program.git"
+  },
+  "homepage": "https://github.com/jupsfun/sky-program#readme",
+  "bugs": {
+    "url": "https://github.com/jupsfun/sky-program/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@solana/web3.js": "^1.95.0"
+  },
+  "dependencies": {
+    "@meteora-ag/cp-amm-sdk": "^1.0.0",
+    "@meteora-ag/dynamic-bonding-curve-sdk": "^1.5.0",
+    "bn.js": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.5",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
